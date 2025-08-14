@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>COOLING TOWER DAILY MONITORING</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="icon.png" />
+  <link href="style.css" rel="stylesheet" />
+  <!-- Chart.js & PapaParse CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>COOLING TOWER DAILY MONITORING</h1>
+        <p class="muted">Input harian • Import/Export CSV • Grafik tren • KPI + alarm</p>
+      </div>
+      <div class="controls">
+        <button id="exportCsv" class="btn">Export CSV</button>
+        <label class="btn btn-outline" id="importLabel">
+          Import CSV <input id="importFile" type="file" accept=".csv" hidden>
+        </label>
+        <button id="clearAll" class="btn btn-danger">Hapus</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card form-card">
+        <div class="row top-row">
+          <div class="col">
+            <label class="label">Tanggal</label>
+            <input id="date" type="date">
+          </div>
+        </div>
+        <div class="grid params" id="paramsGrid"></div>
+        <div class="actions">
+          <button id="addEntry" class="btn btn-primary">Tambah Entry</button>
+          <button id="downloadTemplate" class="btn btn-outline">Download CSV Template</button>
+        </div>
+      </section>
+
+      <section class="card kpi-card" id="kpiCards"></section>
+
+      <section class="card chart-card">
+        <div class="chart-header">
+          <div class="muted">Grafik Tren</div>
+          <select id="selectParam"></select>
+        </div>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      </section>
+
+      <section class="card table-card">
+        <div class="muted">Log Harian</div>
+        <div class="table-wrap"><table id="logTable"><thead></thead><tbody></tbody></table></div>
+      </section>
+    </main>
+
+    <footer class="watermark">WTP MPSI PEKANBARU</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
